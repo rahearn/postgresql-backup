@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import os
+import shlex
 import subprocess
 import sys
 from datetime import datetime
@@ -86,7 +87,7 @@ def upload_backup():
     cmd("aws s3 cp %s %s %s" % (opts, backup_file, S3_PATH))
 
 def prune_local_backup_files():
-    cmd("find %s -type f -prune -mtime +%i -exec rm -f {} \;" % (BACKUP_DIR, KEEP_BACKUP_DAYS))
+    cmd("find %s -type f -mtime +%i -delete" % (shlex.quote(BACKUP_DIR), KEEP_BACKUP_DAYS))
 
 def send_email(to_address, from_address, subject, body):
     """
